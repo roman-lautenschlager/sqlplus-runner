@@ -63,11 +63,13 @@ done < <( env -0 );
 # 6. FILES
 SQL_FILE="";
 if [[ -f "${SQL_PATH}" ]]; then
-    SQL_FILE="@@\"${SQL_PATH}\""
+    SQL_FILE=$'\n'"PROMPT ${SQL_PATH}"
+    SQL_FILE+=$'\n'"@@\"${SQL_PATH}\""
 fi
 if [[ -d "${SQL_PATH}" ]]; then
   while read -r -d $'\0' SQLFILE; do
     if [[ -f "${SQLFILE}" ]]; then
+      SQL_FILE+=$'\n'"PROMPT ${SQLFILE}"
       SQL_FILE+=$'\n'"@@\"${SQLFILE}\""
     fi
   done < <(find "${SQL_PATH}" -mindepth 1 \( -type d -name '.*' -prune \) -o \( -type f ! -name '.*' \( -iname '*.sql' -o -iname '*.pls' -o -iname '*.pck' -o -iname '*.pks' -o -iname '*.pkb' \) -print0 \) | sort --ignore-case --version-sort --zero-terminated);

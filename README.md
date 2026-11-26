@@ -27,7 +27,8 @@
 ```bash
 # BASH
 export I_ORACLE_USER_TABLESPACE=DATA
-export I_MY_PARAMETER=123
+export V_MY_PARAMETER=1
+export SQL_VARIABLE=2
 ```
 
 ```sql

@@ -62,7 +62,8 @@ Get-ChildItem Env: |
 # 6. FILES
 $SQL_FILE = ""
 if (Test-Path -LiteralPath $SQL_PATH -PathType Leaf) {
-    $SQL_FILE = "@@`"$SQL_PATH`""
+    $SQL_FILE = "`nPROMPT $SQL_PATH"
+    $SQL_FILE += "`n@@`"$SQL_PATH`""
 }
 if (Test-Path -LiteralPath $SQL_PATH -PathType Container) {
     Get-ChildItem -LiteralPath $SQL_PATH -Recurse -File |
@@ -77,6 +78,7 @@ if (Test-Path -LiteralPath $SQL_PATH -PathType Container) {
             { $args[0].Value.PadLeft(20, '0') })
         } |
         ForEach-Object {
+            $SQL_FILE += "`nPROMPT $($_.FullName)"
             $SQL_FILE += "`n@@`"$($_.FullName)`""
         }
     if ($SQL_FILE.Length -eq 0) {
